@@ -9,7 +9,7 @@ const main = () => {
         console.log(error.message);
     })
 
-    if (!['add', 'mult'].includes(operation)) {
+    if (!['add', 'mult', 'sub', 'divide'].includes(operation)) {
         emitter.emit('error', new Error('invalid operation type'));
         return;
     }
@@ -18,13 +18,15 @@ const main = () => {
     const secondValue = Number(args[3]);
 
      if (!Number.isFinite(firstValue) || !Number.isFinite(secondValue)) {
-        console.log('Invalid input data');
+        emitter.emit('error', new Error('Invalid input data'));
         return;
     }
 
     
     const {add} = require('./add.js');
     const {mult} = require('./multiply.js');
+    const {sub} = require('./subtract.js');
+    const {divide} = require('./divide.js');
     
     emitter.on('result', (result) => {
         console.log(result);
@@ -37,6 +39,20 @@ const main = () => {
     emitter.on('mult', (a, b) => {
         emitter.emit('result', mult(a, b));
     });
+
+    emitter.on('sub', (a, b) => {
+        emitter.emit('result', sub(a, b));
+    });
+
+    emitter.on('divide', (a, b) => {
+        if (b === 0) {
+            emitter.emit('error', new Error('divide by zero'));
+            return;
+        }
+        
+        emitter.emit('result', divide(a, b));
+    });
+
 
     emitter.emit(operation, firstValue, secondValue);
 }
