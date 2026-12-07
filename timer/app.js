@@ -3,9 +3,10 @@ const main = () => {
 
     if (!inputTime) {
         console.log('Отсутствуют входные данные');
+        return;
     }
 
-    const [, hoursStr, minutesStr, secondsStr] = inputTime.match(/(\d+h )?(\d+m )?(\d+s)/);
+    const [, hoursStr, minutesStr, secondsStr] = inputTime.match(/(\d+h )?(\d+m )?(\d+s)?/);
 
     if (!hoursStr && !minutesStr && !secondsStr) {
         console.log('Ошибка во входных данных');
