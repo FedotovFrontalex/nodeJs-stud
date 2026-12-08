@@ -1,21 +1,30 @@
-const crypto = require('crypto');
-const https = require('https');
+const factorial = require('./factorial');
 
-const start = performance.now();
+const compute = (array) => {
+    const arr = [];
+    
+    for (let i = 0; i < Math.sqrt(Number.MAX_SAFE_INTEGER); i++) {
+        arr.push(i * i);
+    }
 
-// process.env.UV_THREADPOOL_SIZE = 8;
-
-// for (let i = 0; i < 50; i++) {
-//     crypto.pbkdf2('test', 'salt', 10000, 64, 'sha512', () => {
-//         console.log(performance.now() - start);
-//     });
-// }
-
-for (let i = 0; i < 50; i++) {
-    https.get('https://yandex.ru', (res) => {
-        res.on('data', () => {});
-        res.on('end', () => {
-            console.log(performance.now() - start);
-        })
-    })
+    return array.map(factorial);
 }
+
+const main = () => {
+    performance.mark('start');
+
+    const result = [
+        compute([25, 11, 142, 98, 47, 154]),
+        compute([25, 11, 142, 98, 47, 154]),
+        compute([25, 11, 142, 98, 47, 154]),
+        compute([25, 11, 142, 98, 47, 154]),
+    ]
+
+    console.log(result)
+
+    performance.mark('end');
+    performance.measure('main', 'start', 'end');
+    console.log(performance.getEntriesByName('main').pop());
+}
+
+main();
