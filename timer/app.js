@@ -1,3 +1,15 @@
+import notifier  from 'node-notifier';
+
+const notify  = () => {
+    notifier.notify(
+        {
+            title: 'Pick Pilick',
+            message: 'BOOOM!!!!',
+            sound: true,
+        }
+    );
+}
+
 const main = () => {
     const inputTime = process.argv[2];
 
@@ -21,7 +33,7 @@ const main = () => {
     const timer = ((((hours * 60) + minutes) * 60) + seconds) * 1000;
 
     setTimeout(() => {
-        console.log('BOOOOOM!!!');
+        notify();
     }, timer)
 }
 
