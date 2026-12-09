@@ -1,7 +1,8 @@
 const {performance, PerformanceObserver} = require('perf_hooks');
 const {fork} = require('child_process');
-const {generator, sliceTo4Arr} = require('./generator');
+const {generator, splitArray} = require('./generator');
 const {divideCount} = require('./divideCount');
+const os = require('os');
 
 const performanceObserver = new PerformanceObserver((items) => {
     items.getEntries().forEach((entry) => {
@@ -19,7 +20,7 @@ const main = () => {
     performance.mark('end simple');
     performance.measure('simple', 'start simple', 'end simple');
 
-    const forkArr = sliceTo4Arr(arr);
+    const forkArr = splitArray(arr, os.cpus().length);
 
     performance.mark('fork start');
     let result = 0;

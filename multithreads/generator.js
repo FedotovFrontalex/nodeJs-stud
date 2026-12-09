@@ -1,17 +1,25 @@
 const generator = () => {
     const arr = [];
 
-    for (let i = 0; i < 30000000; i++) {
+    for (let i = 1; i < 300000; i++) {
         arr.push(i);
     }
 
     return arr;
 }
 
-const sliceTo4Arr = (arr) => {
-    const elemsInOne = parseInt(arr.length / 4);
+const splitArray = (arr, n) => {
+    const elemsInOne = parseInt(arr.length / n);
 
-    return [arr.slice(0, elemsInOne), arr.slice(elemsInOne, elemsInOne * 2), arr.slice(elemsInOne * 2, elemsInOne * 3), arr.slice(elemsInOne * 3)];
+    const result = [arr.slice(0, elemsInOne)];
+
+    for (let i = 1; i < n; i++) {
+        const first = elemsInOne * i;
+        const end = i === (n - 1) ? arr.length : elemsInOne * (i + 1);
+        result.push(arr.slice(first, end))
+    }
+
+    return result;
 }
 
-module.exports = {generator, sliceTo4Arr};
+module.exports = {generator, splitArray};
