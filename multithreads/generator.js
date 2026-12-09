@@ -1,7 +1,7 @@
 const generator = () => {
     const arr = [];
 
-    for (let i = 1; i < 300000; i++) {
+    for (let i = 1; i <= 300000; i++) {
         arr.push(i);
     }
 
