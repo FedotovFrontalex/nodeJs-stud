@@ -11,6 +11,14 @@ const TOKEN_DICTIONARY = {
 	lang: 'lang',
 }
 
+const WEATHER_DICTIONARY = {
+	temperature: { ru: 'Темпераpтура', en: 'tempreture' },
+	minTemperature: { ru: 'Минимальная темпаратура', en: 'min tempreture' },
+	maxTemperature: { ru: 'Максимальная температура', en: 'max temperature' },
+	pressure: { ru: 'Давление', en: 'presuure' },
+	humidity: { ru: 'Влажность', en: 'humidity' },
+}
+
 const saveKeyValue = async (key, value) => {
 	let data = {};
 
@@ -43,4 +51,14 @@ const getKeyValue = async (key) => {
 	return undefined;
 }
 
-export { saveKeyValue, getKeyValue, TOKEN_DICTIONARY };
+const getLangValue = async () => {
+	if (await isExist(FILE_PATH)) {
+		const file = await promises.readFile(FILE_PATH);
+		const data = JSON.parse(file);
+		return data.lang || 'ru';
+	}
+
+	return 'ru';
+}
+
+export { saveKeyValue, getKeyValue, getLangValue, TOKEN_DICTIONARY, WEATHER_DICTIONARY };

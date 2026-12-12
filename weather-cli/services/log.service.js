@@ -1,5 +1,6 @@
 import chalk from 'chalk';
 import dedent from 'dedent-js';
+import { getLangValue, WEATHER_DICTIONARY } from './storage.service.js';
 
 const printError = (error) => {
 	console.log(chalk.bgRed(' ERROR ') + error);
@@ -18,7 +19,9 @@ const printHelp = () => {
 	`))
 }
 
-const printWeather = (data) => {
+const printWeather = async (data) => {
+	const lang = await getLangValue();
+
 	data.forEach((item) => {
 		const {
 			name,
@@ -38,11 +41,11 @@ const printWeather = (data) => {
 		console.log(dedent(`
 			${chalk.magenta(`${name} :`)}
 			${description}
-			${chalk.blueBright(`Температура:`)} ${temp}
-			${chalk.blueBright(`Минимальная темпаратура:`)} ${temp_min}
-			${chalk.blueBright(`Максимальная температура:`)} ${temp_max}
-			${chalk.blueBright(`Давление:`)} ${pressure}
-			${chalk.blueBright(`Влажность:`)} ${humidity}
+			${chalk.blueBright(`${WEATHER_DICTIONARY.temperature[ lang ]}:`)} ${temp}
+			${chalk.blueBright(`${WEATHER_DICTIONARY.minTemperature[ lang ]}:`)} ${temp_min}
+			${chalk.blueBright(`${WEATHER_DICTIONARY.maxTemperature[ lang ]}:`)} ${temp_max}
+			${chalk.blueBright(`${WEATHER_DICTIONARY.pressure[ lang ]}:`)} ${pressure}
+			${chalk.blueBright(`${WEATHER_DICTIONARY.humidity[ lang ]}:`)} ${humidity}
 			
 		`))
 	})

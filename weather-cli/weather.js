@@ -3,7 +3,7 @@ import axios from 'axios';
 import { getArgs } from './helpers/args.js';
 import { getWeather } from './services/api.service.js';
 import { printError, printSuccess, printHelp, printWeather } from './services/log.service.js';
-import { saveKeyValue, TOKEN_DICTIONARY } from './services/storage.service.js';
+import { saveKeyValue, TOKEN_DICTIONARY, getKeyValue } from './services/storage.service.js';
 
 const saveToken = async (token) => {
 	if (!token.length) {
@@ -54,8 +54,26 @@ const saveLang = async (lang) => {
 
 const getForcast = async () => {
 	try {
-		const weather = await getWeather();
-		return weather;
+		const city = process.env.CITY ?? await getKeyValue(TOKEN_DICTIONARY.city);
+		const weatherData = await getWeather(city);
+		const successed = [];
+		const failed = [];
+
+		weatherData.forEach((item, idx) => {
+			if (item.status === 'fulfilled') {
+				successed.push(item?.value?.data);
+			} else {
+				if (item?.reason?.status === 401) {
+					throw new Error('Неверно указан токен')
+				}
+
+				failed.push(city[ idx ])
+			}
+		})
+
+		printError(`Неверно указаны города: ${failed.join(', ')}`);
+
+		return successed;
 	} catch (e) {
 		if (e?.response?.status === 404) {
 			printError('Неверно указан город');
@@ -92,9 +110,7 @@ const initCLI = async () => {
 	}
 
 	const weather = await getForcast();
-	weather.length && printWeather(weather);
+	weather?.length && printWeather(weather);
 }
 
 initCLI()
-
-

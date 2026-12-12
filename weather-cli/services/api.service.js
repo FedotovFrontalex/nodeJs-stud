@@ -1,16 +1,15 @@
-import { getKeyValue, TOKEN_DICTIONARY } from './storage.service.js';
+import { getKeyValue, TOKEN_DICTIONARY, getLangValue } from './storage.service.js';
 import axios from 'axios';
 
-const getWeather = async () => {
+const getWeather = async (city) => {
   const token = process.env.TOKEN ?? await getKeyValue(TOKEN_DICTIONARY.token);
-  const city = process.env.CITY ?? await getKeyValue(TOKEN_DICTIONARY.city);
-  const lang = process.env.LANG ?? await getKeyValue(TOKEN_DICTIONARY.lang);
+  const lang = await getLangValue();
 
   if (!token) {
     throw new Error('Отсутствует токен, задайте его через команду -t [API_KEY]');
   }
 
-  if (!city) {
+  if (!city?.length) {
     throw new Error('Отсутствует город, задайте его через команду -s [CITY]');
   }
 
@@ -23,8 +22,8 @@ const getWeather = async () => {
     }
   }));
 
-  const data = await Promise.all(requests);
-  return data.map((item) => item?.data);
+  const data = await Promise.allSettled(requests);
+  return data;
 }
 
 export { getWeather }
