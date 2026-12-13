@@ -16,8 +16,8 @@ cityRouter.get('/', async (req, res) => {
 cityRouter.put('/', async (req, res) => {
   const { q } = req.query;
 
-  if (!q.trim()) {
-    res.status(402).send('Не передан город');
+  if (!q?.trim()) {
+    return res.status(400).send('Не передан город');
   }
 
   try {

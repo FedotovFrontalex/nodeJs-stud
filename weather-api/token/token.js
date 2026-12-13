@@ -7,8 +7,8 @@ const tokenRouter = express.Router();
 tokenRouter.put('/', async (req, res) => {
   const { t } = req.query;
 
-  if (!t.trim()) {
-    res.status(402).send('Не передан токен');
+  if (!t?.trim()) {
+    return res.status(402).send('Не передан токен');
   }
 
   try {

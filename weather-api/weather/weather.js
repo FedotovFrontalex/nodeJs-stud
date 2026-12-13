@@ -8,7 +8,7 @@ const weatherRouter = express.Router();
 weatherRouter.get('/', async (req, res) => {
   try {
     const weather = await getForecast();
-    res.send(JSON.stringify(weather));
+    res.json(JSON.stringify(weather));
   } catch (e) {
     if (e.status === 401) {
       const err = new Error('Неверный токен');
@@ -20,14 +20,12 @@ weatherRouter.get('/', async (req, res) => {
       const err = new Error('Отсутствует город');
       err.status = 404;
       throw err;
-      // throw new Error('Неверный город');
     }
 
     if (e.status === 404) {
       const err = new Error('Неверный город');
       err.status = 404;
       throw err;
-      // throw new Error('Неверный город');
     }
 
     res.status(e.status ?? 500).send(e.message);
