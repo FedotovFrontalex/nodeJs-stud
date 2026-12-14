@@ -5,10 +5,18 @@ import { promises } from 'fs';
 const FILE_NAME = 'weather-data.json';
 const FILE_PATH = join(homedir(), FILE_NAME);
 
-const TOKEN_DICTIONARY = {
-	token: 'token',
-	city: 'city',
-	lang: 'lang',
+interface IStorage {
+	token?: string;
+	city?: string[];
+	lang?: string;
+}
+
+type KEY = keyof IStorage;
+
+const enum TOKEN_DICTIONARY {
+	token = 'token',
+	city = 'city',
+	lang = 'lang',
 }
 
 const WEATHER_DICTIONARY = {
@@ -19,20 +27,27 @@ const WEATHER_DICTIONARY = {
 	humidity: { ru: 'Влажность', en: 'humidity' },
 }
 
-const saveKeyValue = async (key, value) => {
-	let data = {};
+const saveKeyValue = async (key: TOKEN_DICTIONARY, value: string | string[]) => {
+	let data: IStorage = {};
 
 	if (await isExist(FILE_PATH)) {
 		const file = await promises.readFile(FILE_PATH);
-		data = JSON.parse(file);
+
+		data = JSON.parse(file.toString());
 	}
 
-	data[ key ] = value;
+	if (key === TOKEN_DICTIONARY.city && Array.isArray(value)) {
+		data[ 'city' ] = value;
+	}
+
+	if (key !== TOKEN_DICTIONARY.city && typeof value === 'string') {
+		data[ key ] = value;
+	}
 
 	await promises.writeFile(FILE_PATH, JSON.stringify(data));
 }
 
-const isExist = async (filePath) => {
+const isExist = async (filePath: string) => {
 	try {
 		await promises.stat(filePath);
 		return true;
@@ -41,21 +56,23 @@ const isExist = async (filePath) => {
 	}
 }
 
-const getKeyValue = async (key) => {
+const getKeyValue = async (key: KEY) => {
 	if (await isExist(FILE_PATH)) {
 		const file = await promises.readFile(FILE_PATH);
-		const data = JSON.parse(file);
+		const data = JSON.parse(file.toString());
 		return data[ key ];
 	}
 
 	return undefined;
 }
 
-const getLangValue = async () => {
+const getLangValue = async (): Promise<'ru' | 'en'> => {
 	if (await isExist(FILE_PATH)) {
 		const file = await promises.readFile(FILE_PATH);
-		const data = JSON.parse(file);
-		return data.lang || 'ru';
+		if (typeof file === 'string') {
+			const data = JSON.parse(file);
+			return data.lang || 'ru';
+		}
 	}
 
 	return 'ru';
