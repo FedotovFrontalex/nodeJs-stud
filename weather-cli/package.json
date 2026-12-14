@@ -9,7 +9,8 @@
     "weather": "weather.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && node ./dist/weather.js"
   },
   "keywords": [
     "cli",
@@ -25,5 +26,8 @@
     "axios": "^1.22.0",
     "chalk": "^6.0.1",
     "dedent-js": "^1.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }
