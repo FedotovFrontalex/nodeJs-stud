@@ -1,12 +1,13 @@
 import chalk from 'chalk';
 import dedent from 'dedent-js';
 import { getLangValue, WEATHER_DICTIONARY } from './storage.service.js';
+import type { IWeather } from '../types.js';
 
-const printError = (error) => {
+const printError = (error: string) => {
 	console.log(chalk.bgRed(' ERROR ') + error);
 }
 
-const printSuccess = (message) => {
+const printSuccess = (message: string) => {
 	console.log(chalk.bgGreen(' SUCCESS ') + message);
 }
 
@@ -19,16 +20,13 @@ const printHelp = () => {
 	`))
 }
 
-const printWeather = async (data) => {
+const printWeather = async (data: IWeather[]) => {
 	const lang = await getLangValue();
 
 	data.forEach((item) => {
 		const {
 			name,
-			weather: [ {
-				description,
-				icon,
-			} ],
+			weather,
 			main: {
 				temp,
 				pressure,
@@ -40,7 +38,7 @@ const printWeather = async (data) => {
 
 		console.log(dedent(`
 			${chalk.magenta(`${name} :`)}
-			${description}
+			${weather[ 0 ]?.description}
 			${chalk.blueBright(`${WEATHER_DICTIONARY.temperature[ lang ]}:`)} ${temp}
 			${chalk.blueBright(`${WEATHER_DICTIONARY.minTemperature[ lang ]}:`)} ${temp_min}
 			${chalk.blueBright(`${WEATHER_DICTIONARY.maxTemperature[ lang ]}:`)} ${temp_max}

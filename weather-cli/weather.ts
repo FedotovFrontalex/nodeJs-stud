@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import axios from 'axios';
+import axios, { AxiosError, type AxiosResponse } from 'axios';
 import { getArgs } from './helpers/args.js';
 import { getWeather } from './services/api.service.js';
 import { printError, printSuccess, printHelp, printWeather } from './services/log.service.js';
 import { saveKeyValue, TOKEN_DICTIONARY, getKeyValue } from './services/storage.service.js';
+import type { IWeather } from './types.js';
 
-const saveToken = async (token) => {
+const saveToken = async (token: string) => {
 	if (!token.length) {
 		printError('Не передан токен');
 		return;
@@ -13,12 +14,14 @@ const saveToken = async (token) => {
 	try {
 		await saveKeyValue(TOKEN_DICTIONARY.token, token);
 		printSuccess('Токен сохранен');
-	} catch (e) {
-		printError(e.message);
+	} catch (e: unknown) {
+		if (e instanceof Error) {
+			printError(e.message);
+		}
 	}
 }
 
-const saveCity = async (city) => {
+const saveCity = async (city: string) => {
 	if (!city.length) {
 		printError('Не передан город');
 		return;
@@ -28,11 +31,13 @@ const saveCity = async (city) => {
 		await saveKeyValue(TOKEN_DICTIONARY.city, cityArray);
 		printSuccess('Город сохранен');
 	} catch (e) {
-		printError(e.message);
+		if (e instanceof Error) {
+			printError(e.message);
+		}
 	}
 }
 
-const saveLang = async (lang) => {
+const saveLang = async (lang: string) => {
 	if (!lang.length) {
 		printError('Не переданы языковые настройки');
 		return;
@@ -47,17 +52,19 @@ const saveLang = async (lang) => {
 		await saveKeyValue(TOKEN_DICTIONARY.lang, lang);
 		printSuccess('Язык сохранен');
 	} catch (e) {
-		printError(e.message);
+		if (e instanceof Error) {
+			printError(e.message);
+		}
 	}
 }
 
 
 const getForcast = async () => {
 	try {
-		const city = process.env.CITY ?? await getKeyValue(TOKEN_DICTIONARY.city);
-		const weatherData = await getWeather(city);
-		const successed = [];
-		const failed = [];
+		const city: string[] = process.env.CITY ?? await getKeyValue(TOKEN_DICTIONARY.city);
+		const weatherData: PromiseSettledResult<AxiosResponse<IWeather>>[] = await getWeather(city);
+		const successed: IWeather[] = [];
+		const failed: string[] = [];
 
 		weatherData.forEach((item, idx) => {
 			if (item.status === 'fulfilled') {
@@ -67,25 +74,29 @@ const getForcast = async () => {
 					throw new Error('Неверно указан токен')
 				}
 
-				failed.push(city[ idx ])
+				city[ idx ] && failed.push(city[ idx ])
 			}
 		})
 
-		printError(`Неверно указаны города: ${failed.join(', ')}`);
+		if (failed.length) {
+			printError(`Неверно указаны города: ${failed.join(', ')}`);
+		}
 
 		return successed;
-	} catch (e) {
-		if (e?.response?.status === 404) {
-			printError('Неверно указан город');
-			return;
+	} catch (e: unknown) {
+		if (e instanceof AxiosError) {
+			if (e?.response?.status === 404) {
+				printError('Неверно указан город');
+				return;
+			}
+
+			if (e?.response?.status === 401) {
+				printError('Неверно указан токен');
+				return;
+			}
 		}
 
-		if (e?.response?.status === 401) {
-			printError('Неверно указан токен');
-			return;
-		}
-
-		printError(e.message);
+		e instanceof Error && printError(e.message);
 	}
 
 }
@@ -97,15 +108,15 @@ const initCLI = async () => {
 		return printHelp();
 	}
 
-	if (args.s) {
+	if (args.s && typeof args.s === 'string') {
 		return saveCity(args.s);
 	}
 
-	if (args.t) {
+	if (args.t && typeof args.t === 'string') {
 		return saveToken(args.t);
 	}
 
-	if (args.l) {
+	if (args.l && typeof args.l === 'string') {
 		return saveLang(args.l);
 	}
 
