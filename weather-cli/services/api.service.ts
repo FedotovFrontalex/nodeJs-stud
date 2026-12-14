@@ -1,7 +1,8 @@
+import type { IWeather } from '../types.js';
 import { getKeyValue, TOKEN_DICTIONARY, getLangValue } from './storage.service.js';
-import axios from 'axios';
+import axios, { type AxiosResponse } from 'axios';
 
-const getWeather = async (city) => {
+const getWeather = async (city: string[]): Promise<PromiseSettledResult<AxiosResponse<IWeather, any, {}, any>>[]> => {
   const token = process.env.TOKEN ?? await getKeyValue(TOKEN_DICTIONARY.token);
   const lang = await getLangValue();
 
@@ -13,7 +14,7 @@ const getWeather = async (city) => {
     throw new Error('Отсутствует город, задайте его через команду -s [CITY]');
   }
 
-  const requests = city.map((item) => axios.get('https://api.openweathermap.org/data/2.5/weather', {
+  const requests = city.map((item) => axios.get<IWeather>('https://api.openweathermap.org/data/2.5/weather', {
     params: {
       q: item,
       appid: token,
