@@ -69,10 +69,8 @@ const getKeyValue = async (key: KEY) => {
 const getLangValue = async (): Promise<'ru' | 'en'> => {
 	if (await isExist(FILE_PATH)) {
 		const file = await promises.readFile(FILE_PATH);
-		if (typeof file === 'string') {
-			const data = JSON.parse(file);
-			return data.lang || 'ru';
-		}
+		const data = JSON.parse(file.toString());
+		return data.lang || 'ru';
 	}
 
 	return 'ru';
