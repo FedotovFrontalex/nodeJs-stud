@@ -1,0 +1,13 @@
+// use prisma-8
+
+capabilities {
+  +sqlite3_38
+  +sqliteDriver
+}
+
+model UserModel {
+  id        Int                @id @default(autoincrement())
+  email     String             @unique
+  name      String
+  password  String
+}
