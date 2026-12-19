@@ -17,7 +17,7 @@ import type {
 } from '@prisma/orm-sqlite/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e5079b5fb772e2a27a83603c83df476aa902390b93c94d4d4a490294695717d1'>;
+  StorageHashBase<'2772361ed46c4d0a3beff5c87715fe1e5fe352a33e3550963041b3a9c2380b3f'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'9b8b51d2caea1e538fa1c8d18e20a0e0b08051d67a1be828489cc796fd9e6a20'>;
@@ -213,17 +213,17 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type UserModel = {
-    email: FieldOutputTypes['unbound']['UserModel']['email'];
-    id: FieldOutputTypes['unbound']['UserModel']['id'];
-    name: FieldOutputTypes['unbound']['UserModel']['name'];
-    password: FieldOutputTypes['unbound']['UserModel']['password'];
+  export type User = {
+    email: FieldOutputTypes['unbound']['User']['email'];
+    id: FieldOutputTypes['unbound']['User']['id'];
+    name: FieldOutputTypes['unbound']['User']['name'];
+    password: FieldOutputTypes['unbound']['User']['password'];
     readonly [RelationKeys]?: never;
   };
 }
 
 export declare const models: {
-  UserModel: Models.UserModel;
+  User: Models.User;
 };
 
 export type TypeMaps = TypeMapsType<
@@ -244,7 +244,7 @@ type ContractBase = Omit<
         readonly kind: 'sqlite-namespace';
         readonly entries: {
           readonly table: {
-            readonly UserModel: {
+            readonly User: {
               columns: {
                 readonly email: {
                   readonly dataType: 'sqlite/text';
@@ -291,16 +291,13 @@ type ContractBase = Omit<
   readonly target: 'sqlite';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly UserModel: {
-      readonly namespace: 'unbound' & NamespaceId;
-      readonly model: 'UserModel';
-    };
+    readonly User: { readonly namespace: 'unbound' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly unbound: {
         readonly models: {
-          readonly UserModel: {
+          readonly User: {
             readonly fields: {
               readonly email: {
                 readonly nullable: false;
@@ -321,7 +318,7 @@ type ContractBase = Omit<
             };
             readonly relations: Record<string, never>;
             readonly storage: {
-              readonly table: 'UserModel';
+              readonly table: 'User';
               readonly namespaceId: 'unbound';
               readonly fields: {
                 readonly email: { readonly column: 'email' };

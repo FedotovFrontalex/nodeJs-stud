@@ -1,6 +1,6 @@
 import { Response, Router } from 'express';
 import { IRoute } from './route.interface';
-import { ILogger } from '../logger/logger.interface';
+import type { ILogger } from '../logger/logger.interface';
 import { injectable } from 'inversify';
 import { IBaseController } from './base.controller.interface';
 

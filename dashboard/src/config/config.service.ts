@@ -1,5 +1,5 @@
 import { inject, injectable } from 'inversify';
-import { ILogger } from '../logger/logger.interface';
+import type { ILogger } from '../logger/logger.interface';
 import { TYPES } from '../types';
 import { IConfigService } from './config.service.interface';
 import { config, DotenvConfigOutput, DotenvParseOutput } from 'dotenv';

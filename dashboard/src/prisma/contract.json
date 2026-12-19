@@ -4,8 +4,8 @@
   "target": "sqlite",
   "profileHash": "9b8b51d2caea1e538fa1c8d18e20a0e0b08051d67a1be828489cc796fd9e6a20",
   "roots": {
-    "UserModel": {
-      "model": "UserModel",
+    "User": {
+      "model": "User",
       "namespace": "unbound"
     }
   },
@@ -13,7 +13,7 @@
     "namespaces": {
       "unbound": {
         "models": {
-          "UserModel": {
+          "User": {
             "fields": {
               "email": {
                 "nullable": false,
@@ -61,7 +61,7 @@
                 }
               },
               "namespaceId": "unbound",
-              "table": "UserModel"
+              "table": "User"
             }
           }
         }
@@ -73,7 +73,7 @@
       "unbound": {
         "entries": {
           "table": {
-            "UserModel": {
+            "User": {
               "columns": {
                 "email": {
                   "codecId": "sqlite/text@1",
@@ -120,7 +120,7 @@
         "id": "unbound"
       }
     },
-    "storageHash": "e5079b5fb772e2a27a83603c83df476aa902390b93c94d4d4a490294695717d1"
+    "storageHash": "2772361ed46c4d0a3beff5c87715fe1e5fe352a33e3550963041b3a9c2380b3f"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

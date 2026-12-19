@@ -12,6 +12,8 @@ import { IUserService } from './users/users.service.interface';
 import { UserService } from './users/users.service';
 import { IConfigService } from './config/config.service.interface';
 import { ConfigService } from './config/config.service';
+import { PrismaService } from './database/prisma.service';
+import { UserRepository } from './users/users.repository';
 
 export interface IBootstrap {
 	appContainer: Container;
@@ -24,6 +26,8 @@ export const appBindings = new ContainerModule(({ bind }) => {
 	bind<IUserController>(TYPES.IUserController).to(UserController).inSingletonScope();
 	bind<IUserService>(TYPES.UserService).to(UserService).inSingletonScope();
 	bind<IConfigService>(TYPES.ConfigService).to(ConfigService).inSingletonScope();
+	bind<PrismaService>(TYPES.PrismaService).to(PrismaService).inSingletonScope();
+	bind<UserRepository>(TYPES.UserRepository).to(UserRepository).inSingletonScope();
 	bind<App>(TYPES.Application).to(App);
 });
 

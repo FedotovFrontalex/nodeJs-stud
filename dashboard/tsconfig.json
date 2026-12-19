@@ -1,20 +1,13 @@
 {
-	// Visit https://aka.ms/tsconfig to read more about this file
 	"compilerOptions": {
-		// File Layout
-		// "rootDir": "./src",
-		// "outDir": "./dist",
-		// Environment Settings
-		// See also https://aka.ms/tsconfig/module
-		"module": "preserve",
+		"module": "commonjs",
+		"moduleResolution": "bundler",
 		"target": "es6",
 		// Legacy (experimental) decorators: course code and NestJS rely on them,
 		// emitDecoratorMetadata is needed for DI type resolution
 		"experimentalDecorators": true,
 		"emitDecoratorMetadata": true,
-		"types": [
-   "node"
-  ],
+		"types": ["node"],
 		"allowJs": false,
 		"checkJs": false,
 		// For nodejs:
@@ -40,7 +33,6 @@
 		"jsx": "react-jsx",
 		"verbatimModuleSyntax": false,
 		"isolatedModules": true,
-		"noUncheckedSideEffectImports": true,
 		"moduleDetection": "force",
 		"skipLibCheck": true,
 		"rootDir": "./src",
@@ -48,9 +40,9 @@
 		"removeComments": true,
 		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
-  "strictPropertyInitialization": false,
-  "moduleResolution": "bundler",
-  "resolveJsonModule": true
+		"strictPropertyInitialization": false,
+		"resolveJsonModule": true,
+		"noUncheckedSideEffectImports": true,
 	},
-	"include": ["src/**/*"]
+	"include": ["src/**/*"],
 }

@@ -20,7 +20,12 @@ export class UserController extends BaseController implements IUserController {
 		super(loggerService);
 
 		this.bindRoutes([
-			{ path: '/login', method: 'post', func: this.login },
+			{
+				path: '/login',
+				method: 'post',
+				func: this.login,
+				middlewares: [new ValidateMiddleware(UserLoginDTO)],
+			},
 			{
 				path: '/register',
 				method: 'post',
@@ -30,9 +35,19 @@ export class UserController extends BaseController implements IUserController {
 		]);
 	}
 
-	login(req: Request<ParamsDictionary, unknown, UserLoginDTO>, res: Response): void {
-		console.log(req.body);
-		this.ok(res, 'login');
+	async login(
+		{ body }: Request<ParamsDictionary, unknown, UserLoginDTO>,
+		res: Response,
+		next: NextFunction,
+	): Promise<void> {
+		const isValidUser = await this.userService.validateUser(body);
+		if (isValidUser) {
+			this.ok(res, 'login');
+			return;
+		}
+
+		this.loggerService.error('error login with ', body);
+		return next(new HTTPError(401, 'Ошибка авторизации'));
 	}
 
 	async register(
@@ -45,6 +60,8 @@ export class UserController extends BaseController implements IUserController {
 		if (!newUser) {
 			return next(new HTTPError(422, 'Ощибка создания пользователя'));
 		}
+
+		this.loggerService.log('register');
 
 		this.ok(res, { email: newUser.email });
 	}

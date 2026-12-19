@@ -6,7 +6,7 @@ export default definePrismaConfig({
   orm: ormConfig({
     contract: "./src/prisma/contract.prisma",
     db: {
-      connection: "file:./dev.db"//process.env['DATABASE_URL']!,
+      connection: process.env['DATABASE_URL']!,
     },
   }),
 });

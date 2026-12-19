@@ -4,5 +4,7 @@ export const TYPES = {
 	IUserController: Symbol.for('IUserController'),
 	IExeptionFilter: Symbol.for('IExeptionFilter'),
 	UserService: Symbol.for('IUserService'),
+	UserRepository: Symbol.for('IUserRepository'),
 	ConfigService: Symbol.for('ConfigService'),
+	PrismaService: Symbol.for('PrismaService'),
 };
