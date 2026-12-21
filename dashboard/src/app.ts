@@ -6,8 +6,8 @@ import { TYPES } from './types';
 import type { IUserController } from './users/users.interface';
 import type { IExeptionFilter } from './errors/exeption.filter.interface';
 import { json } from 'body-parser';
-import type { IConfigService } from './config/config.service.interface';
-import { PrismaService } from './database/prisma.service';
+import { AuthMiddleware } from './common/auth.middleware';
+import { IConfigService } from './config/config.service.interface';
 
 @injectable()
 export class App {
@@ -19,7 +19,7 @@ export class App {
 		@inject(TYPES.ILogger) private loggerServiceApp: ILogger,
 		@inject(TYPES.IUserController) private userController: IUserController,
 		@inject(TYPES.IExeptionFilter) private exeptionFilter: IExeptionFilter,
-		@inject(TYPES.PrismaService) private prismaService: PrismaService,
+		@inject(TYPES.ConfigService) private configService: IConfigService,
 	) {
 		this.app = express();
 		this.port = 8000;
@@ -27,6 +27,8 @@ export class App {
 
 	useMiddleware(): void {
 		this.app.use(json());
+		const authMiddleware = new AuthMiddleware(this.configService.get('SECRET'));
+		this.app.use(authMiddleware.execute.bind(authMiddleware));
 	}
 
 	useRoutes(): void {
@@ -44,5 +46,9 @@ export class App {
 		this.server = this.app.listen(this.port, () => {
 			this.loggerServiceApp.log(`Server was started on ${this.port} port`);
 		});
+	}
+
+	close(): void {
+		this.server.close();
 	}
 }

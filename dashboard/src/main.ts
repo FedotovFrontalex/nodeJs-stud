@@ -21,24 +21,33 @@ export interface IBootstrap {
 }
 
 export const appBindings = new ContainerModule(({ bind }) => {
+	// App
+	bind<App>(TYPES.Application).to(App);
+
+	// Common servicea
+	bind<IConfigService>(TYPES.ConfigService).to(ConfigService).inSingletonScope();
 	bind<ILogger>(TYPES.ILogger).to(LoggerService).inSingletonScope();
 	bind<IExeptionFilter>(TYPES.IExeptionFilter).to(ExeptionFilter).inSingletonScope();
-	bind<IUserController>(TYPES.IUserController).to(UserController).inSingletonScope();
-	bind<IUserService>(TYPES.UserService).to(UserService).inSingletonScope();
-	bind<IConfigService>(TYPES.ConfigService).to(ConfigService).inSingletonScope();
 	bind<PrismaService>(TYPES.PrismaService).to(PrismaService).inSingletonScope();
+
+	// Route controllers
+	bind<IUserController>(TYPES.IUserController).to(UserController).inSingletonScope();
+
+	// Route services
+	bind<IUserService>(TYPES.UserService).to(UserService).inSingletonScope();
+
+	// Route repositories
 	bind<UserRepository>(TYPES.UserRepository).to(UserRepository).inSingletonScope();
-	bind<App>(TYPES.Application).to(App);
 });
 
-const bootstrap = (): IBootstrap => {
+const bootstrap = async (): Promise<IBootstrap> => {
 	const appContainer = new Container();
 	appContainer.load(appBindings);
 
 	const app = appContainer.get<App>(TYPES.Application);
-	app.init();
+	await app.init();
 
 	return { appContainer, app };
 };
 
-export const { app, appContainer } = bootstrap();
+export const boot = bootstrap();

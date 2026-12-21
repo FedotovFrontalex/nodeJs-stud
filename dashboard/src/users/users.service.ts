@@ -7,6 +7,8 @@ import type { IConfigService } from '../config/config.service.interface';
 import { TYPES } from '../types';
 import { ILogger } from '../logger/logger.interface';
 import { IUserRepository } from './users.repository.interface';
+import { IUserInfo } from './dto/user-info';
+import { Models } from '../prisma/contract';
 
 @injectable()
 export class UserService implements IUserService {
@@ -16,7 +18,7 @@ export class UserService implements IUserService {
 		@inject(TYPES.ILogger) private logger: ILogger,
 	) {}
 
-	async createUser({ email, name, password }: UserRegisterDTO): Promise<User | null> {
+	async createUser({ email, name, password }: UserRegisterDTO): Promise<Models.User | null> {
 		const existedUser = await this.userRepository.find(email);
 		this.logger.log('[UserService] current user: ', existedUser);
 
@@ -28,12 +30,7 @@ export class UserService implements IUserService {
 		const salt = this.configService.get('SALT');
 		await newUser.setPassword(password, Number(salt));
 
-		const createdUser = await this.userRepository.createUser(newUser);
-		if (createdUser) {
-			return newUser;
-		}
-
-		return null;
+		return await this.userRepository.createUser(newUser);
 	}
 
 	async validateUser({ email, password }: UserLoginDTO): Promise<boolean> {
@@ -45,5 +42,19 @@ export class UserService implements IUserService {
 
 		const user = new User(existedUser.email, existedUser.name, existedUser.password);
 		return user.comparePassword(password);
+	}
+
+	async getInfo(email: string): Promise<IUserInfo | null> {
+		const user = await this.userRepository.find(email);
+
+		if (!user) {
+			return null;
+		}
+
+		return {
+			email: user.email,
+			id: user.id,
+			name: user.name,
+		};
 	}
 }

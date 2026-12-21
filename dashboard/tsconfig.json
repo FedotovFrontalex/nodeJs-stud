@@ -7,7 +7,7 @@
 		// emitDecoratorMetadata is needed for DI type resolution
 		"experimentalDecorators": true,
 		"emitDecoratorMetadata": true,
-		"types": ["node"],
+		"types": ["node", "jest"],
 		"allowJs": false,
 		"checkJs": false,
 		// For nodejs:
@@ -44,5 +44,10 @@
 		"resolveJsonModule": true,
 		"noUncheckedSideEffectImports": true,
 	},
-	"include": ["src/**/*"],
+	"include": ["src/**/*", "types/**/*", "tests/**/*"],
+	// ts-node checks only the files it loads via require(); this makes it take
+	// everything from `include`, so types/custom.d.ts (Express.Request) is visible
+	"ts-node": {
+		"files": true,
+	},
 }
