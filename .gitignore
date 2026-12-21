@@ -157,3 +157,19 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 demo
+
+.agents/
+.claude/
+.clinic/
+.cursor/
+.devin/
+.vscode/
+dashboard/.agents/skills/
+dashboard/.claude/skills/
+dashboard/.clinic/
+dashboard/.cursor/skills/
+dashboard/.devin/skills/
+dashboard/.vscode/
+dashboard/dev.db
+dashboard/migrations/
+dashboard/.zed/
